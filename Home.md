@@ -1,0 +1,63 @@
+# Install Runtime Component Operator Development Driver (for testing and demo purposes only)
+
+**Note: This driver is for internal testing and demo purposes only. For production use, refer to the [instructions here](https://github.com/application-stacks/runtime-component-operator/blob/main/doc/user-guide.adoc#operator-installation).**
+
+<!-- 
+1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
+ ```yaml
+apiVersion: operator.openshift.io/v1alpha1
+kind: ImageContentSourcePolicy
+metadata:
+    name: mirror-config
+spec:
+    repositoryDigestMirrors:
+    - mirrors:
+      - cp.stg.icr.io/cp
+      source: cp.icr.io/cp
+    - mirrors:
+      - cp.stg.icr.io/cp
+      source: icr.io/cpopen
+ ```
+(To apply the resources, create a file and then copy and paste the contents above on your oc enabled system and run oc apply -f \<fileName>\) -->
+
+1. Update your OpenShift cluster with a global pull secret for the cp.stg.icr.io entitled registry:
+ - Get an entitlement key to the IBM Entitled Container Fulfillment Registry. Log in to [MyIBM Container Software Library](https://wwwpoc.ibm.com/myibm/products-services/containerlibrary) with the IBMid and password that are associated with the entitled software. Click on 'View library' on the left and it should show that you have entitlement for 'all' IBM software. Follow the process under [Obtaining a staging entitlement key](https://github.ibm.com/alchemy-registry/image-iam/blob/master/obtaining_entitlement.md#obtaining-a-staging-entitlement-key) if you are not able to access the library or you don't have entitlement to 'all' IBM software.
+ - In the Entitlement keys section, select `Copy key` to copy the entitlement key to the clipboard.
+ - Use the console to configure the global pull secret with entitled registry (cp.stg.icr.io) credentials.
+ - In the console, click `Workloads` > `Secrets` and select the `openshift-config` namespace.
+ - Find the existing `pull-secret` secret.
+ - Select `Edit Secret`.
+ - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
+
+2. Add the CatalogSource for Runtime Component Operator:
+<!--Use the latest release available [here](https://github.com/WASdev/websphere-liberty-operator/releases) as the tag name of the image (i.e. `1.0.0-20220405-1800`)-->
+```yaml
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: rco-v1-catalog
+  namespace: openshift-marketplace
+spec:
+  displayName: RCO 2023-03-23
+  image: 'cp.stg.icr.io/cp/rco-operator:catalog-1.0.0-20230323-1515'
+  sourceType: grpc
+```
+ 
+3. Install the Runtime Component Operator via OperatorHub in OpenShift UI:
+
+<!-- To Install the Runtime Component Operator: -->
+- From the OpenShift UI, click on `Operators` and then `OperatorHub`
+- In the search box type `runtime component`. Sometimes it takes a few minutes for the CatalogSource to be loaded by OCP. The operator won't show up until the CatalogSource is loaded. 
+- Select the Runtime Component operator **from the above catalog (not `Certified`) and click Install
+- Complete the install with the default options
+<!-- 
+To Upgrade the Runtime Component Operator:
+- Uninstall the WLO Operator
+- Go to Administration > CustomResourceDefinitions
+- Find `CatalogSource`
+- Click on Instances and find `wlo-catalog`
+- Either update image SHA value from wiki or just delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
+- Complete the install with the default options -->
+
+4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+- Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/internal/doc/draft-user-guide-v1.adoc)
