@@ -43,8 +43,8 @@ metadata:
   name: rco-v1-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: RCO 2023-04-12
-  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:142126dc025a6bca4c89d955c7242d11cc2a7461cea85bac52861808c058f14f'
+  displayName: RCO 1.2.1-rc.1
+  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:e0ae057d3b8ace916263199a8c31c4968385c803fb6aa11db0c27e5beb4fc2a5'
   sourceType: grpc
 ```
  
