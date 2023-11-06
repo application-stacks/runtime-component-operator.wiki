@@ -43,8 +43,8 @@ metadata:
   name: rco-v1-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: RCO 1.2.2-rc.1
-  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:cfa8eea76b590a23bc8fdfffff601b7f36985f811e732f96f297f3c674bfa71c'
+  displayName: RCO 1.3.0-rc.2
+  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:d49359e9e2429f6ce6aaaf46c18b9eacba477d8a13632fbfc1f0f1316f260428'
   sourceType: grpc
 ```
  
@@ -65,8 +65,8 @@ spec:
 - Complete the install with the default options
 
 3. Alternative install options (image mirroring is not needed for these):
-- To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.2.2-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.2.2-rc/internal/deploy/kustomize/daily
+- To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.3.0-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.3.0-rc/internal/deploy/kustomize/daily
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/internal/doc/draft-user-guide-v1.adoc)
