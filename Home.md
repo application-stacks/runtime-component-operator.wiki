@@ -71,3 +71,44 @@ spec:
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/doc/user-guide-v1.adoc)
 
+---
+
+## New features in 1.4.0
+
+### Configure DNS
+
+DNS can be configured in RuntimeComponent CR using the new fields:
+- `.spec.dns.config`: The DNS Config for the application pod.
+- `.spec.dns.policy`: The DNS Policy for the application pod. Defaults to ClusterFirst.
+
+Example:
+```
+spec:
+  dns:
+    config:
+      nameservers:
+        - 8.8.8.8
+        - 1.1.1.1
+    policy: None
+```
+
+Refer to the Kubernetes documentation for general information on [DNS Config](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-dns-config) and [DNS Policy](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy).
+
+---
+
+### Tolerations
+
+Tolerations can be configured in RuntimeComponent CR using the new field:
+- `.spec.dns.tolerations`: Tolerations to be added to application pods. Tolerations allow the scheduler to schedule pods on nodes with matching taints.
+
+Example:
+```
+spec:
+  tolerations:
+  - key: "key1"
+    operator: "Equal"
+    value: "value1"
+```
+
+Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
+
