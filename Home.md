@@ -43,8 +43,8 @@ metadata:
   name: rco-v1-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: RCO 1.4.0-rc.1
-  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:a935a4a26d5ea53b935447acb342513dc7ddd365f53aba7b298ce3c85167724b'
+  displayName: RCO 1.4.2-rc.1
+  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:eb4eaf5825d5e30072dedf6fde243377043f6aae67111ff3e4f77ac0d99a5c07'
   sourceType: grpc
 ```
  
@@ -64,13 +64,16 @@ spec:
 - Either update image SHA value from wiki or just delete `rco-v1-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
+<!--
 3. Alternative install options (image mirroring is not needed for these):
 - To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.4.0-rc/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.4.0-rc/internal/deploy/kustomize/daily
+-->
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/doc/user-guide-v1.adoc)
 
+<!--
 ---
 
 ## New features in 1.4.0
@@ -111,4 +114,4 @@ spec:
 ```
 
 Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
-
+-->
