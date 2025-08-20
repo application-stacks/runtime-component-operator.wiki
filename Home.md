@@ -113,3 +113,46 @@ spec:
 
 Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 -->
+
+
+## New features in 1.5.0
+
+### Autoscaling
+
+- [Support for high availability (autoscaling) with additional metrics](https://github.com/WASdev/websphere-liberty-operator/issues/741) - As of now only CPU-based autoscaling is supported. This feature will add support for memory and other metrics (Kubernetes, [custom metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#scaling-on-custom-metrics)). 
+
+Example:
+```
+spec:
+  resources:
+    requests:
+      cpu: "0.2"
+      memory: 64Mi
+  autoscaling:
+    maxReplicas: 5
+    minReplicas: 3
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+    metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: packets-per-second
+        target:
+          type: AverageValue
+          averageValue: 1k
+```
+
+### Optional pull secrets
+
+- [Support optional pull secrets in service account](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
+
+```
+spec:
+  serviceAccount:
+    skipPullSecretValidation: true
+```
+
+### Other changes
+- The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
+- Operator SDK and other APIs are updated
