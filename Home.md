@@ -43,8 +43,8 @@ metadata:
   name: rco-v1-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: RCO 1.5.0-rc.2
-  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:72233beda675974bdab75335f61fc40c6aaaa145e3d805a6bfc6de03a5402d52'
+  displayName: RCO 1.5.2-rc.1
+  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:825b47fc92b4f13035975a472de3739080e15e4f7c7f34676e106029037fc968'
   sourceType: grpc
 ```
  
@@ -114,7 +114,7 @@ spec:
 Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 -->
 
-
+<!--
 ## New features in 1.5.0
 
 ### Autoscaling
@@ -156,3 +156,4 @@ spec:
 ### Other changes
 - The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
 - Operator SDK and other APIs are updated
+-->
