@@ -70,3 +70,7 @@ spec:
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/doc/user-guide-v1.adoc)
+
+---
+
+## Refer to [WLO's wiki](https://github.com/WASdev/websphere-liberty-operator/wiki#new-features-in-160) for details and configuration samples for the new features in 1.6.0.
