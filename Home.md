@@ -43,8 +43,8 @@ metadata:
   name: rco-v1-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: RCO 1.5.2-rc.1
-  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:825b47fc92b4f13035975a472de3739080e15e4f7c7f34676e106029037fc968'
+  displayName: RCO 1.6.0-rc.2
+  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:27a79fc701e17f7531c4b9ef272dd190ebdfe4f54d00c9cd1aad5044534c1511
   sourceType: grpc
 ```
  
@@ -65,95 +65,8 @@ spec:
 - Complete the install with the default options
 
 3. Alternative install options (image mirroring is not needed for these):
-- To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.5.2/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.5.2/internal/deploy/kustomize/daily
+- To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.0/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.0/internal/deploy/kustomize/daily
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/doc/user-guide-v1.adoc)
-
-<!--
----
-
-## New features in 1.4.0
-
-### Configure DNS
-
-DNS can be configured in RuntimeComponent CR using the new fields:
-- `.spec.dns.config`: The DNS Config for the application pod.
-- `.spec.dns.policy`: The DNS Policy for the application pod. Defaults to ClusterFirst.
-
-Example:
-```
-spec:
-  dns:
-    config:
-      nameservers:
-        - 8.8.8.8
-        - 1.1.1.1
-    policy: None
-```
-
-Refer to the Kubernetes documentation for general information on [DNS Config](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-dns-config) and [DNS Policy](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy).
-
----
-
-### Tolerations
-
-Tolerations can be configured in RuntimeComponent CR using the new field:
-- `.spec.dns.tolerations`: Tolerations to be added to application pods. Tolerations allow the scheduler to schedule pods on nodes with matching taints.
-
-Example:
-```
-spec:
-  tolerations:
-  - key: "key1"
-    operator: "Equal"
-    value: "value1"
-```
-
-Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
--->
-
-<!--
-## New features in 1.5.0
-
-### Autoscaling
-
-- [Support for high availability (autoscaling) with additional metrics](https://github.com/WASdev/websphere-liberty-operator/issues/741) - As of now only CPU-based autoscaling is supported. This feature will add support for memory and other metrics (Kubernetes, [custom metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#scaling-on-custom-metrics)). 
-
-Example:
-```
-spec:
-  resources:
-    requests:
-      cpu: "0.2"
-      memory: 64Mi
-  autoscaling:
-    maxReplicas: 5
-    minReplicas: 3
-    targetCPUUtilizationPercentage: 70
-    targetMemoryUtilizationPercentage: 80
-    metrics:
-    - type: Pods
-      pods:
-        metric:
-          name: packets-per-second
-        target:
-          type: AverageValue
-          averageValue: 1k
-```
-
-### Optional pull secrets
-
-- [Support optional pull secrets in service account](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
-
-```
-spec:
-  serviceAccount:
-    skipPullSecretValidation: true
-```
-
-### Other changes
-- The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
-- Operator SDK and other APIs are updated
--->
