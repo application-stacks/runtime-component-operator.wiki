@@ -13,7 +13,7 @@
  - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
 
 
-2. Install the Operator using Operator Lifecycle Manager (OLM). <!--If you want to use the kustomize-based install option then skip 2.1, 2.2 and 2.3 and follow step 3.-->
+<!--2. Install the Operator using Operator Lifecycle Manager (OLM).
 
 2.1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
  ```yaml
@@ -64,13 +64,18 @@ spec:
 - Either update image SHA value from wiki or just delete `rco-v1-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-3. Alternative install options (image mirroring is not needed for these):
-- To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.0/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.0/internal/deploy/kustomize/daily
+3. Alternative install options (image mirroring is not needed for these):-->
 
-4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+
+**Note: CatalogSource based install option is not available yet for 1.6.2 release candidate due to the wider infrastructure related issue. When it's available, we'll add the details here and notify.**
+
+2. Install options:
+- To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.2/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.2/internal/deploy/kustomize/daily
+
+3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/doc/user-guide-v1.adoc)
 
 ---
 
-## Refer to [WLO's wiki](https://github.com/WASdev/websphere-liberty-operator/wiki#new-features-in-160) for details and configuration samples for the new features in 1.6.0.
+## Refer to [WLO's wiki](https://github.com/WASdev/websphere-liberty-operator/wiki#new-features-in-162) for details and configuration samples for the new features in 1.6.2.
