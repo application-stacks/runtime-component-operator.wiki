@@ -13,7 +13,7 @@
  - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
 
 
-<!--2. Install the Operator using Operator Lifecycle Manager (OLM).
+2. Install the Operator using Operator Lifecycle Manager (OLM).
 
 2.1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
  ```yaml
@@ -43,8 +43,8 @@ metadata:
   name: rco-v1-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: RCO 1.6.0-rc.2
-  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:27a79fc701e17f7531c4b9ef272dd190ebdfe4f54d00c9cd1aad5044534c1511
+  displayName: RCO 1.6.2-rc.2
+  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:36ebc637b04c28fbf9c6850c24d2fef9f87b9302553c4e8f7e74e61d56078114
   sourceType: grpc
 ```
  
@@ -64,16 +64,12 @@ spec:
 - Either update image SHA value from wiki or just delete `rco-v1-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-3. Alternative install options (image mirroring is not needed for these):-->
+3. Alternative install options (image mirroring is not needed for these):
 
-
-**Note: CatalogSource based install option is not available yet for 1.6.2 release candidate due to the wider infrastructure related issue. When it's available, we'll add the details here and notify.**
-
-2. Install options:
 - To install the Operator using kubectl, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.2/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/application-stacks/runtime-component-operator/tree/deploy-1.6.2/internal/deploy/kustomize/daily
 
-3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Follow the [documentation](https://github.com/application-stacks/runtime-component-operator/blob/main/doc/user-guide-v1.adoc)
 
 ---
