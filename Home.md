@@ -44,7 +44,7 @@ metadata:
   namespace: openshift-marketplace
 spec:
   displayName: RCO 1.6.2-rc.2
-  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:36ebc637b04c28fbf9c6850c24d2fef9f87b9302553c4e8f7e74e61d56078114
+  image: 'icr.io/appcafe/runtime-component-operator-catalog@sha256:36ebc637b04c28fbf9c6850c24d2fef9f87b9302553c4e8f7e74e61d56078114'
   sourceType: grpc
 ```
  
